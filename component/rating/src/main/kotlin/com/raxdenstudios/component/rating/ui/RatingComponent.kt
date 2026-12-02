@@ -62,7 +62,7 @@ class RatingComponent(
                 Spacer.Vertical.Custom(xLarge)
                 StarRatingRow(
                     rating = uiState.selectedRating,
-                    onRatingSelected = { onAction(RatingComponentAction.RateApp(it)) },
+                    onSelectRating = { onAction(RatingComponentAction.RateApp(it)) },
                 )
                 Spacer.Vertical.Custom(xLarge)
             }
@@ -86,8 +86,8 @@ private const val MAX_STARS = 5
 @Composable
 private fun StarRatingRow(
     rating: Int,
+    onSelectRating: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    onRatingSelected: (Int) -> Unit,
 ) {
     val starColor = MaterialTheme.colorScheme.primary
     Row(
@@ -95,7 +95,7 @@ private fun StarRatingRow(
         horizontalArrangement = Arrangement.SpaceEvenly,
     ) {
         for (index in 1..MAX_STARS) {
-            IconButton(onClick = { onRatingSelected(index) }) {
+            IconButton(onClick = { onSelectRating(index) }) {
                 Icon(
                     imageVector = if (index <= rating) Icons.Filled.Star else Icons.Outlined.StarOutline,
                     contentDescription = null,

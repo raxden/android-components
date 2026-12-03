@@ -1,6 +1,7 @@
 import com.raxdenstudios.publishing.model.Coordinates
 import com.raxdenstudios.publishing.model.Developer
 import extension.implementationBundle
+import extension.testImplementationBundle
 
 plugins {
     alias(libs.plugins.android.versioning)
@@ -10,6 +11,10 @@ plugins {
 
 android {
     namespace = "com.raxdenstudios.component.permission"
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
 }
 
 versioning {
@@ -55,4 +60,6 @@ dependencies {
     testImplementation(libs.mockk.android)
     testImplementation(libs.turbine)
     testImplementation(libs.robolectric)
+    testImplementationBundle(libs.bundles.test.android.compose)
+    testImplementation(libs.androidx.compose.ui.test.manifest)
 }

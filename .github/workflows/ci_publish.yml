@@ -74,7 +74,7 @@ jobs:
 
     steps:
       - name: Print workflow information
-        uses: raxden/android-github-actions/info@master
+        uses: raxden/android-github-actions/info@ci/thin-actions-scripts
 
   computeChangedModules:
     name: Compute changed modules
@@ -92,7 +92,7 @@ jobs:
 
       - name: Compute changed modules
         id: computed
-        uses: raxden/android-github-actions/compute_changed_modules@master
+        uses: raxden/android-github-actions/compute_changed_modules@ci/thin-actions-scripts
         with:
           modules: ${{ github.event.inputs.modules || '' }}
 
@@ -130,10 +130,10 @@ jobs:
       - uses: actions/checkout@v6
         with: { fetch-depth: 0 }
 
-      - uses: raxden/android-github-actions/setup@master
+      - uses: raxden/android-github-actions/setup@ci/thin-actions-scripts
 
       - name: Check code via Detekt
-        uses: raxden/android-github-actions/checkstyle@master
+        uses: raxden/android-github-actions/checkstyle@ci/thin-actions-scripts
         with:
           retention-days: ${{ env.RETENTION_DAYS }}
 
@@ -157,18 +157,18 @@ jobs:
       - uses: actions/checkout@v6
         with: { fetch-depth: 0 }
 
-      - uses: raxden/android-github-actions/setup@master
+      - uses: raxden/android-github-actions/setup@ci/thin-actions-scripts
 
       - name: Assemble ${{ env.BUILD_TYPE }}
         if: matrix.task == 'build'
-        uses: raxden/android-github-actions/assemble@master
+        uses: raxden/android-github-actions/assemble@ci/thin-actions-scripts
         with:
           build-type: ${{ env.BUILD_TYPE }}
           retention-days: ${{ env.RETENTION_DAYS }}
 
       - name: Execute unit tests
         if: matrix.task == 'test'
-        uses: raxden/android-github-actions/unit_tests@master
+        uses: raxden/android-github-actions/unit_tests@ci/thin-actions-scripts
         with:
           retention-days: ${{ env.RETENTION_DAYS }}
 
@@ -186,11 +186,11 @@ jobs:
           ssh-key: ${{ secrets.SSH_PRIVATE_KEY }}
           persist-credentials: true
 
-      - uses: raxden/android-github-actions/setup@master
+      - uses: raxden/android-github-actions/setup@ci/thin-actions-scripts
 
       - name: Get PR info
         id: pr_info
-        uses: raxden/android-github-actions/pr_info@master
+        uses: raxden/android-github-actions/pr_info@ci/thin-actions-scripts
 
       # auto = bump inferred from the PR title ([Feature] Minor: ... -> minor). On push both are auto.
       - name: Resolve bump types
@@ -221,7 +221,7 @@ jobs:
       - name: Bump libraries version
         id: bump_modules
         if: ${{ steps.bump.outputs.module != 'none' && needs.computeChangedModules.outputs.modules != '[]' }}
-        uses: raxden/android-github-actions/bump_module_version@master
+        uses: raxden/android-github-actions/bump_module_version@ci/thin-actions-scripts
         with:
           version: ${{ steps.bump.outputs.module }}
           modules: ${{ needs.computeChangedModules.outputs.modules }}
@@ -233,7 +233,7 @@ jobs:
       - name: Bump BOM version
         id: bump_bom
         if: ${{ steps.bump.outputs.bom != 'none' }}
-        uses: raxden/android-github-actions/bump_module_version@master
+        uses: raxden/android-github-actions/bump_module_version@ci/thin-actions-scripts
         with:
           version: ${{ steps.bump.outputs.bom }}
           modules: '["${{ env.BOM_MODULE }}"]'
@@ -245,7 +245,7 @@ jobs:
       # Versions are immutable on the Maven repo: the run fails before uploading anything
       # when a version is already published.
       - name: Publish to Maven repo (R2)
-        uses: raxden/android-github-actions/publish_maven_r2@master
+        uses: raxden/android-github-actions/publish_maven_r2@ci/thin-actions-scripts
         with:
           modules: ${{ needs.computeChangedModules.outputs.modulesWithBom }}
           bom-module: ${{ env.BOM_MODULE }}
@@ -316,12 +316,12 @@ jobs:
 
       - name: Get BOM version
         id: bom_version
-        uses: raxden/android-github-actions/get_module_version@master
+        uses: raxden/android-github-actions/get_module_version@ci/thin-actions-scripts
         with:
           module: ${{ env.BOM_MODULE }}
 
       - name: Trigger android-convention update
-        uses: raxden/android-github-actions/trigger_convention_update@master
+        uses: raxden/android-github-actions/trigger_convention_update@ci/thin-actions-scripts
         with:
           repository: ${{ vars.CI_CONVENTION_REPOSITORY }}
           event-type: update-component-bom

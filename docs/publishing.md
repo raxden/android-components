@@ -22,6 +22,8 @@ Upload uses the shared action `raxden/android-github-actions/publish_maven_r2@ma
 | `[Feature]` | minor |
 | anything else | patch |
 
+The case of the tag does not matter (`[feature]` works too). The whole word `major` or `minor` anywhere in the title also sets that bump (for example `[Fix] Minor: x`). `[Major]` is checked first, then `[Feature]`. The same rule is used by the `publishDryRun` job of `ci.yml`.
+
 ## Rules
 
 - A published version never changes. To fix an artifact, publish a new version.

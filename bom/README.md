@@ -3,7 +3,7 @@
 A bill of materials (BOM) is a list of versions. It makes sure all components work together. This page covers the `:bom` module.
 
 - Artifact: `com.raxdenstudios:component-bom`
-- Content: `component-permission` and `component-rating`
+- Content: `component-permission`
 - The version is in `bom/version.properties`. It is raised on every release.
 
 ## Use it
@@ -12,7 +12,6 @@ A bill of materials (BOM) is a list of versions. It makes sure all components wo
 dependencies {
     implementation(platform("com.raxdenstudios:component-bom:<version>"))
     implementation("com.raxdenstudios:component-permission")
-    implementation("com.raxdenstudios:component-rating")
 }
 ```
 

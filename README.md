@@ -11,7 +11,6 @@ Reusable UI components for the RaxdenStudios Android apps. Each component is a s
 | Module | Artifact | What it does |
 |---|---|---|
 | [`:component:permission`](component/permission/README.md) | `component-permission` | Asks for a runtime permission and shows an explanation dialog when needed. |
-| [`:component:rating`](component/rating/README.md) | `component-rating` | Shows a bottom sheet that asks the user to rate the app. |
 | [`:bom`](bom/README.md) | `component-bom` | Bill of materials. Keeps the component versions compatible. |
 
 All artifacts use the group `com.raxdenstudios`.
@@ -47,7 +46,6 @@ Then add the BOM and the components in the module's `build.gradle.kts`:
 dependencies {
     implementation(platform("com.raxdenstudios:component-bom:<version>"))
     implementation("com.raxdenstudios:component-permission")
-    implementation("com.raxdenstudios:component-rating")
 }
 ```
 

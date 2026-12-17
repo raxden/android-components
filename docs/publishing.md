@@ -35,12 +35,12 @@ Open *Actions*, choose `ci_publish.yml`, then *Run workflow*.
 
 | Input | Meaning |
 |---|---|
-| `modules` | JSON list such as `[":component:rating"]`, `all`, or empty to detect changes. |
+| `modules` | JSON list such as `[":component:permission"]`, `all`, or empty to detect changes. |
 | `module-bump` | `auto`, `none`, `patch`, `minor` or `major`. |
 | `bom-bump` | The same options, for the BOM. |
 | `bom-module` | BOM module path. Default `:bom`. |
 
-Example: `modules=[":component:rating"]`, `module-bump=none`, `bom-bump=minor`. This publishes the current rating version (if it is not on R2) and a new minor BOM.
+Example: `modules=[":component:permission"]`, `module-bump=none`, `bom-bump=minor`. This publishes the current permission version (if it is not on R2) and a new minor BOM.
 
 `ci_bump.yml` only raises versions by hand. It does not publish.
 

@@ -75,4 +75,3 @@ Each set has `_title`, `_description`, `_accept` and `_denied`. To change a text
 ## See also
 
 - [Root README](../../README.md)
-- [Rating component](../rating/README.md)

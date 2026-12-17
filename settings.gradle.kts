@@ -76,7 +76,6 @@ develocity {
 //include(":bom")
 include(":bom")
 
-include(":component:rating")
 include(":component:permission")
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
